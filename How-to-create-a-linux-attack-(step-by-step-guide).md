@@ -1,7 +1,7 @@
 # Introduction
 
 # Example
-### 1. Analyze the binary structure you wan
+### 1. Analyze the binary structure of our victim
 
 To use static injector, we first have to analyze the target binary and it's dependency structure.
 The idea is to inject chickenhook into one of it's dependencies. By doing this, we don't have to modify the binary itself.
@@ -40,7 +40,39 @@ Output:
 
 ```
 
-Let's have a look at
+Let's have a look at libkrb5.so.3 and it's dependency libkrb5support.so.0 .
 
-### 2. Analyze the binary structure you wan
+Our plan is to use Static injector to inject our library between those.
+
+So the relationship before:
+
+```
+libkrb5.so.3 => libkrb5support.so.0
+```
+
+And here what we're going to reach:
+
+```
+libkrb5.so.3 => libaaaaaaaaaaaaa.so => libkrb5support.so.0
+```
+
+### 2. Retrieve information about the library we wan't to "replace"
+
+```
+readelf -a /usr/lib/x86_64-linux-gnu/libkrb5support.so.0
+```
+
+In the output we can see that there are only about 90 symbol exported
+
+```
+   143: 0000000000005e70    57 FUNC    GLOBAL DEFAULT   13 k5_json_retain@@krb5support_0_MIT
+   144: 0000000000003c00     5 FUNC    GLOBAL DEFAULT   13 krb5int_free_plugin_dir_d@@krb5support_0_MIT
+   145: 00000000000065d0   116 FUNC    GLOBAL DEFAULT   13 k5_json_string_unbase64@@krb5support_0_MIT
+```
+
+We need to define this symbols in our binary because libkrb5.so.3 expects this symbols. If the dependency to replace has too much symbols you better search for an alternative.
+
+
+### 3. Replace dependency and generate symbol cpp file
+Now we're going to use static injector to change the dependencies and 
 
