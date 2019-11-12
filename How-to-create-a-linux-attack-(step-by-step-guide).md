@@ -74,5 +74,24 @@ We need to define this symbols in our binary because libkrb5.so.3 expects this s
 
 
 ### 3. Replace dependency and generate symbol cpp file
-Now we're going to use static injector to change the dependencies and 
+Now we're going to use static injector to change the dependencies and generate the cpp file. 
+You can read how to build static injector in the README file.
 
+#### 1. Create a working space in static injector:
+```
+cd linuxTest/
+cp -R exampleAttack skypeAttack
+cd ../build/linuxTest
+make
+cd skypeAttack
+```
+#### 2. Copy the target library (libkrb5.so.3) into your working space:
+
+```
+ cp /usr/lib/x86_64-linux-gnu/libkrb5.so.3 .
+```
+#### 3. Run static injector:
+
+```
+
+```
