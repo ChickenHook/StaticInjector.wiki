@@ -295,5 +295,6 @@ char *my_strcpy(char *__dst, const char *__src) {
     return res;
 }
 ```
+Read more in ChickenHook about it: https://github.com/ChickenHook/ChickenHook
 # Thats it!
 > Have fun and feel free to join our community!
