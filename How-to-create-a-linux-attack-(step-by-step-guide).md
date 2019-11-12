@@ -56,7 +56,7 @@ And here what we're going to reach:
 libkrb5.so.3 => libaaaaaaaaaaaaa.so => libkrb5support.so.0
 ```
 
-### 2. Retrieve information about the library we wan't to "replace"
+### 2. Retrieve information about the library we're going to "replace"
 
 ```
 readelf -a /usr/lib/x86_64-linux-gnu/libkrb5support.so.0
